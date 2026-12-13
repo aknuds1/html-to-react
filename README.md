@@ -48,11 +48,12 @@ React tree with one single parent.
 The following example parses each node and its attributes and returns a tree of React elements.
 
 ```javascript
+const assert = require('node:assert/strict');
 const ReactDOMServer = require('react-dom/server');
 const HtmlToReactParser = require('html-to-react').Parser;
 
 const htmlInput = '<div><h1>Title</h1><p>A paragraph</p></div>';
-const htmlToReactParser = new HtmlToReactParser();
+const htmlToReactParser = HtmlToReactParser();
 const reactElement = htmlToReactParser.parse(htmlInput);
 const reactHtml = ReactDOMServer.renderToStaticMarkup(reactElement);
 
@@ -96,7 +97,7 @@ const processingInstructions = [
     processNode: processNodeDefinitions.processDefaultNode
   }
 ];
-const htmlToReactParser = new HtmlToReactParser();
+const htmlToReactParser = HtmlToReactParser();
 const reactComponent = htmlToReactParser.parseWithInstructions(htmlInput, isValidNode,
   processingInstructions);
 const reactHtml = ReactDOMServer.renderToStaticMarkup(reactComponent);
@@ -150,7 +151,7 @@ const React = require('react');
 const HtmlToReact = require('html-to-react');
 const HtmlToReactParser = require('html-to-react').Parser;
 
-const htmlToReactParser = new HtmlToReactParser();
+const htmlToReactParser = HtmlToReactParser();
 const htmlInput = '<div><div data-test="foo"><p>Text</p><p>Text</p></div></div>';
 const htmlExpected = '<div><div data-test="foo"><h1>Heading</h1></div></div>';
 
@@ -232,7 +233,7 @@ const React = require('react');
 const HtmlToReact = require('html-to-react');
 const HtmlToReactParser = require('html-to-react').Parser;
 
-const htmlToReactParser = new HtmlToReactParser();
+const htmlToReactParser = HtmlToReactParser();
 const htmlInput = '<div class="row">' +
   '<div id="first" data-process="shared">' +
     '<p>Sample For First</p>' +
