@@ -66,6 +66,7 @@ If certain DOM nodes require specific processing, for example if you want to cap
 `<h1>` tag, the following example demonstrates this:
 
 ```javascript
+const assert = require('node:assert/strict');
 const ReactDOMServer = require('react-dom/server');
 const HtmlToReact = require('html-to-react');
 const HtmlToReactParser = require('html-to-react').Parser;
@@ -78,7 +79,7 @@ const isValidNode = function () {
 };
 
 // Order matters. Instructions are processed in the order they're defined
-const processNodeDefinitions = new HtmlToReact.ProcessNodeDefinitions();
+const processNodeDefinitions = HtmlToReact.ProcessNodeDefinitions();
 const processingInstructions = [
   {
     // Custom <h1> processing
@@ -147,7 +148,9 @@ it as a prop to your injected `RichTextEditor`.
 In your instructions object, you must specify `replaceChildren: true`.
 
 ```javascript
+const assert = require('node:assert/strict');
 const React = require('react');
+const ReactDOMServer = require('react-dom/server');
 const HtmlToReact = require('html-to-react');
 const HtmlToReactParser = require('html-to-react').Parser;
 
@@ -159,7 +162,7 @@ const isValidNode = function () {
   return true;
 };
 
-const processNodeDefinitions = new HtmlToReact.ProcessNodeDefinitions();
+const processNodeDefinitions = HtmlToReact.ProcessNodeDefinitions();
 
 // Order matters. Instructions are processed in
 // the order they're defined
@@ -229,7 +232,9 @@ We can accomplish that with the following script, using a combination of preproc
 custom processing instructions:
 
 ```javascript
+const assert = require('node:assert/strict');
 const React = require('react');
+const ReactDOMServer = require('react-dom/server');
 const HtmlToReact = require('html-to-react');
 const HtmlToReactParser = require('html-to-react').Parser;
 
@@ -262,7 +267,7 @@ const preprocessingInstructions = [
     },
   }
 ];
-const processNodeDefinitions = new HtmlToReact.ProcessNodeDefinitions();
+const processNodeDefinitions = HtmlToReact.ProcessNodeDefinitions();
 const processingInstructions = [
   {
     shouldProcessNode: function (node) {
@@ -288,8 +293,8 @@ const processingInstructions = [
   },
 ];
 
-const reactComponent = parser.parseWithInstructions(htmlInput, isValidNode, processingInstructions,
-  preprocessingInstructions);
+const reactComponent = htmlToReactParser.parseWithInstructions(htmlInput, isValidNode,
+  processingInstructions, preprocessingInstructions);
 const reactHtml = ReactDOMServer.renderToStaticMarkup(reactComponent);
 assert.equal(reactHtml, htmlExpected);
 ```
