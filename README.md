@@ -37,6 +37,9 @@ React components that have no common parent.
 The **html-to-react** module solves this problem by parsing each DOM element and converting it to a
 React tree with one single parent.
 
+**html-to-react** does not sanitize HTML. In particular, inline `onclick` attributes become
+executable React event handlers. Sanitize HTML from untrusted sources before parsing it.
+
 ## Installation
 
 `$ npm install --save html-to-react`
